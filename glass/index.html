@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f7" id="themeColorMeta">
+  <meta name="description" content="GlassMine — уютный Minecraft-сервер 1.20.1. Твой мир, твои правила.">
+  <title>GlassMine — твой мир</title>
+  <link rel="preconnect" href="https://api.mcstatus.io">
+  <link rel="preconnect" href="https://api.mcsrvstat.us">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="server-checking">
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Главная навигация">
+      <a class="brand" href="#home" aria-label="GlassMine — на главную">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GlassMine</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">О сервере</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#join">Как начать</a>
+        <a href="#map">Карта мира</a>
+      </div>
+      <a class="nav-state" href="#status" id="navServerState" aria-live="polite">
+        <i></i><span id="navStatusText">Проверяем</span>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grain" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="eyebrow reveal">MINECRAFT JAVA EDITION <span>·</span> 1.20.1</p>
+        <h1 class="reveal reveal-delay-1">Твой мир.<br><span>Твои правила.</span></h1>
+        <p class="hero-copy reveal reveal-delay-2">GlassMine — место для спокойной игры, больших построек и приключений вместе с друзьями.</p>
+        <div class="hero-actions reveal reveal-delay-3">
+          <button class="button button-primary" type="button" data-copy-ip>
+            Скопировать IP
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" stroke="currentColor" stroke-width="1.7"/></svg>
+          </button>
+          <a class="button button-quiet" href="#map">Открыть карту <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-address reveal reveal-delay-3"><span class="address-dot"></span><span id="heroAddress">yarsite.duckdns.org</span><span class="address-divider"></span><span>Java Edition</span></div>
+      </div>
+      <a class="scroll-cue" href="#status" aria-label="Прокрутить вниз"><span></span></a>
+    </section>
+
+    <section class="status-section" id="status">
+      <div class="container">
+        <div class="status-card reveal">
+          <div class="status-left">
+            <span class="status-light" id="statusLight"><i></i></span>
+            <div>
+              <p class="overline">GLASSMINE</p>
+              <h2 id="statusTitle">Проверяем сервер…</h2>
+              <p class="status-subtitle" id="statusSubtitle">Minecraft · 1.20.1</p>
+            </div>
+          </div>
+          <div class="status-numbers">
+            <div class="status-number"><strong id="onlineCount">—</strong><span>игроков онлайн</span></div>
+            <div class="status-number"><strong id="maxPlayers">—</strong><span>максимум</span></div>
+          </div>
+          <button class="refresh-button" id="refreshStatus" type="button" aria-label="Обновить статус" title="Обновить">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.1 9a7 7 0 0 1 11.6-2L20 12M4 12l2.3 5a7 7 0 0 0 11.6-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+          <div class="players-row"><span class="players-caption">Сейчас в мире</span><div class="player-list" id="playerList"><span class="player-empty">Загружаем игроков</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="overline">GLASSMINE</p>
+          <h2>Больше, чем просто<br><span>выживание.</span></h2>
+          <p>Мир, в котором хочется остаться. Создавай свои места, находи друзей и наполняй каждый день новыми историями.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal"><span class="feature-index">01</span><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="m3 10 9-7 9 7v10H3V10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20v-7h6v7" stroke="currentColor" stroke-width="1.6"/></svg></div><h3>Твои постройки</h3><p>Создавай уютные дома, целые города и места, в которые хочется возвращаться.</p></article>
+          <article class="feature-card reveal reveal-delay-1"><span class="feature-index">02</span><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 6.5 9 3l6 3.5L21 3v14.5L15 21l-6-3.5L3 21V6.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 3v14.5M15 6.5V21" stroke="currentColor" stroke-width="1.6"/></svg></div><h3>Открытый мир</h3><p>Исследуй новые территории, находи красивые места и прокладывай собственные маршруты.</p></article>
+          <article class="feature-card reveal reveal-delay-2"><span class="feature-index">03</span><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 7v5c0 4.4-3.1 7.6-8 9-4.9-1.4-8-4.6-8-9V7l8-4Z" stroke="currentColor" stroke-width="1.6"/><path d="m8.5 12 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><h3>Комфортная игра</h3><p>Стабильный мир для долгих проектов, совместных планов и неспешного выживания.</p></article>
+          <article class="feature-card reveal reveal-delay-3"><span class="feature-index">04</span><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 3v18M5.6 6.5l12.8 11M18.4 6.5l-12.8 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3>Честный баланс</h3><p>Главное — твои идеи, старание и удовольствие от игры. Без лишней суеты.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="gallery-heading reveal">
+          <div><p class="overline">НАШ МИР В КАДРАХ</p><h2>Моменты <span>GlassMine.</span></h2></div>
+          <p>Постройки, пейзажи и маленькие детали большого мира.</p>
+        </div>
+        <div class="gallery-filters reveal" id="galleryFilters" aria-label="Разделы галереи"><button class="gallery-filter active" type="button" data-category="all">Все</button></div>
+        <div class="gallery-grid" id="galleryGrid" aria-live="polite"><div class="gallery-empty">Здесь скоро появятся первые кадры нашего мира.</div></div>
+      </div>
+    </section>
+
+    <section class="section join-section" id="join">
+      <div class="container">
+        <div class="join-heading reveal"><p class="overline">ТВОЁ ПРИКЛЮЧЕНИЕ НАЧИНАЕТСЯ ЗДЕСЬ</p><h2>Увидимся<br><span>в игре.</span></h2></div>
+        <div class="join-steps">
+          <article class="join-step reveal"><span>01</span><div><h3>Открой Minecraft</h3><p>Выбери Java Edition версии 1.20.1.</p></div></article>
+          <article class="join-step reveal reveal-delay-1"><span>02</span><div><h3>Добавь GlassMine</h3><p>Вставь адрес сервера в меню сетевой игры.</p><button class="text-copy" type="button" data-copy-ip>Скопировать адрес <span>↗</span></button></div></article>
+          <article class="join-step reveal reveal-delay-2"><span>03</span><div><h3>Заходи и создавай</h3><p>Исследуй мир, строй и играй вместе с нами.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="map-section" id="map">
+      <div class="container">
+        <a class="map-card reveal" id="mapLink" href="http://yarsite.duckdns.org/" target="_blank" rel="noopener noreferrer">
+          <div class="map-lines" aria-hidden="true"></div>
+          <div class="map-text"><p class="overline">SQUAREMAP</p><h2>Мир с высоты.</h2><p>Посмотри, каким стал GlassMine.</p><span class="map-action">Открыть карту <span aria-hidden="true">↗</span></span></div>
+          <span class="map-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="closing-section"><div class="container reveal"><p class="overline">GLASSMINE · 1.20.1</p><h2>Создай здесь<br><span>свою историю.</span></h2><button class="button button-primary" type="button" data-copy-ip>Скопировать IP <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" stroke="currentColor" stroke-width="1.7"/></svg></button></div></section>
+  </main>
+
+  <footer class="footer"><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">G</span><span>GlassMine</span></a><span id="footerStatusText">Проверяем статус</span><span>© <span id="year"></span> GlassMine</span></div></footer>
+
+  <div class="lightbox" id="galleryLightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" type="button" aria-label="Закрыть">×</button><figure><img id="lightboxImage" alt=""><figcaption id="lightboxCaption"></figcaption></figure></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-check">✓</span><span id="toastText">IP скопирован</span></div>
+  <script type="module" src="assets/js/site.js"></script>
+</body>
+</html>
