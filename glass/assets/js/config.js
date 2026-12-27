@@ -9,9 +9,9 @@ export const CONFIG = Object.freeze({
   // Для GitHub Pages галерея автоматически определяет репозиторий по адресу *.github.io.
   // Если сайт использует собственный домен, сюда можно вписать публичный репозиторий.
   gallery: {
-    owner: '',
-    repo: '',
+    owner: 'thisismysher',
+    repo: 'thisismysher.github.io',
     branch: 'main',
-    directory: 'media'
+    directory: 'glass/media'
   }
 });
