@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="Sher — цифровые проекты, Telegram-боты, веб-инструменты и игровые миры.">
+  <meta name="color-scheme" content="dark">
+  <title>Sher — Digital Projects</title>
+
+  <!-- Шрифты можно убрать: системные запасные шрифты уже предусмотрены в CSS. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       SHER — одностраничный сайт.
+       Быстрая настройка: меняйте переменные в :root и карточки
+       проектов в секции #projects.
+       ========================================================= */
+
+    :root {
+      color-scheme: dark;
+      --bg: #050505;
+      --surface: #0b0b0b;
+      --surface-hover: #101010;
+      --text: #fafafa;
+      --muted: #888;
+      --dim: #555;
+      --line: rgba(255,255,255,.10);
+      --line-strong: rgba(255,255,255,.18);
+      --max-width: 1160px;
+      --radius: 22px;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --spot-x: 50%;
+      --spot-y: 20%;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: .22;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, black, transparent 88%);
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(560px circle at var(--spot-x) var(--spot-y),
+        rgba(255,255,255,.065), transparent 68%);
+      opacity: 0;
+      transition: opacity .35s ease;
+    }
+    @media (hover:hover) and (pointer:fine) {
+      body::after { opacity: 1; }
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    ::selection { color: #050505; background: #fafafa; }
+
+    .container { width: min(var(--max-width), calc(100% - 48px)); margin-inline: auto; }
+    .mono { font-family: var(--mono); }
+    .muted { color: var(--muted); }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      background: rgba(5,5,5,.76);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -.06em;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      font-size: 13px;
+      letter-spacing: -.08em;
+    }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a {
+      color: #999;
+      font-size: 13px;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--text); }
+    .nav-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #aaa;
+      font: 11px var(--mono);
+    }
+    .status-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #d8d8d8;
+      box-shadow: 0 0 12px rgba(255,255,255,.5);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: min(790px, calc(100svh - 76px));
+      display: flex;
+      align-items: center;
+      padding: 110px 0 130px;
+      position: relative;
+    }
+    .hero-content { max-width: 920px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #999;
+      font: 11px var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+    .eyebrow::before { content: ""; width: 25px; height: 1px; background: #777; }
+    h1 {
+      margin: 0;
+      max-width: 940px;
+      font-size: clamp(58px, 10.2vw, 126px);
+      line-height: .96;
+      letter-spacing: -.09em;
+      font-weight: 600;
+    }
+    h1 span { color: #777; }
+    .hero-copy {
+      max-width: 510px;
+      margin: 34px 0 0;
+      color: #999;
+      font-size: clamp(15px, 1.6vw, 18px);
+      line-height: 1.8;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 22px; margin-top: 38px; flex-wrap: wrap; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 50px;
+      padding: 0 21px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--text);
+      color: #050505;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform .22s ease, background .22s ease, border-color .22s ease;
+      will-change: transform;
+    }
+    .button:hover { background: #ddd; }
+    .button:focus-visible, .text-link:focus-visible, .nav a:focus-visible {
+      outline: 2px solid white; outline-offset: 4px;
+    }
+    .text-link { color: #aaa; font-size: 13px; transition: color .2s ease; }
+    .text-link:hover { color: white; }
+    .arrow { font-size: 17px; line-height: 0; }
+
+    .hero-bottom {
+      position: absolute;
+      bottom: 34px;
+      left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      color: #555;
+      font: 10px var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    /* Section headings */
+    .section { padding: 100px 0; }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+    .section-kicker {
+      color: #777;
+      font: 10px var(--mono);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1;
+      letter-spacing: -.075em;
+      font-weight: 550;
+    }
+    .section-note { color: #777; font-size: 13px; }
+
+    /* Project cards */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .project-card {
+      position: relative;
+      isolation: isolate;
+      min-height: 280px;
+      overflow: hidden;
+      padding: 29px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.008) 55%), var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color .3s ease, background .3s ease, transform .3s ease;
+    }
+    .project-card::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(380px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.09), transparent 65%);
+      transition: opacity .3s ease;
+      pointer-events: none;
+    }
+    .project-card:hover { border-color: rgba(255,255,255,.25); background-color: var(--surface-hover); }
+    .project-card:hover::before { opacity: 1; }
+    .project-card.featured { grid-column: span 2; min-height: 360px; }
+    .card-top, .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #aaa;
+      font: 10px var(--mono);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .tag::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #aaa; }
+    .tag.soon::before { background: #555; }
+    .project-number { color: #555; font: 10px var(--mono); }
+    .project-title {
+      margin: 24px 0 12px;
+      font-size: clamp(27px, 4vw, 43px);
+      line-height: 1.05;
+      letter-spacing: -.065em;
+      font-weight: 550;
+    }
+    .project-card:not(.featured) .project-title { font-size: 29px; }
+    .project-description { max-width: 460px; margin: 0; color: #888; font-size: 13px; line-height: 1.8; }
+    .card-bottom { margin-top: 38px; }
+    .card-meta { color: #666; font: 10px var(--mono); letter-spacing: .04em; }
+    .card-link {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: #eee; font-size: 12px; transition: gap .2s ease, color .2s ease;
+    }
+    .card-link:hover { gap: 14px; color: white; }
+    .project-art {
+      position: absolute;
+      right: 8%; top: 50%;
+      width: 230px; height: 230px;
+      transform: translateY(-45%);
+      opacity: .8;
+      pointer-events: none;
+    }
+    .cube {
+      position: absolute; inset: 28px;
+      border: 1px solid rgba(255,255,255,.23);
+      transform: rotate(30deg) skew(-7deg,-7deg);
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255,255,255,.09), transparent 60%);
+      box-shadow: 0 0 70px rgba(255,255,255,.045), inset 0 0 40px rgba(255,255,255,.025);
+    }
+    .cube::before, .cube::after {
+      content: ""; position: absolute; inset: 22px;
+      border: 1px solid rgba(255,255,255,.13); border-radius: 12px;
+    }
+    .cube::after { inset: 48px; border-color: rgba(255,255,255,.1); }
+    .orbit {
+      position: absolute; inset: 0;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 50%;
+      transform: rotate(-24deg) scaleY(.42);
+    }
+    .orbit::after {
+      content: ""; position: absolute; top: 50%; left: -3px;
+      width: 6px; height: 6px; border-radius: 50%; background: #ddd;
+      box-shadow: 0 0 15px white;
+    }
+    .art-lines {
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(0deg, transparent 0 17px, rgba(255,255,255,.07) 18px, transparent 19px);
+      mask-image: radial-gradient(ellipse, black, transparent 70%);
+      opacity: .45;
+    }
+
+    /* About */
+    .about {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: 60px;
+      padding: 76px 0;
+    }
+    .about-label { color: #777; font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .about-copy {
+      max-width: 680px;
+      margin: 0;
+      color: #aaa;
+      font-size: clamp(19px, 2.5vw, 27px);
+      line-height: 1.55;
+      letter-spacing: -.035em;
+    }
+    .about-copy strong { color: var(--text); font-weight: 500; }
+
+    /* Footer */
+    .footer { padding: 34px 0 40px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .copyright { color: #666; font: 10px var(--mono); }
+    .socials { display: flex; gap: 23px; }
+    .socials a { color: #888; font-size: 12px; transition: color .2s ease; }
+    .socials a:hover { color: white; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(22px); filter: blur(7px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1), filter .8s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); filter: blur(0); }
+    .delay-1 { transition-delay: .08s; }
+    .delay-2 { transition-delay: .16s; }
+    .delay-3 { transition-delay: .24s; }
+
+    @media (max-width: 720px) {
+      .container { width: min(100% - 36px, var(--max-width)); }
+      .nav { min-height: 66px; }
+      .nav-links { gap: 17px; }
+      .nav-links a { font-size: 12px; }
+      .nav-status { display: none; }
+      .hero { min-height: 690px; min-height: min(760px, calc(100svh - 66px)); padding: 90px 0 110px; }
+      h1 { font-size: clamp(57px, 15vw, 92px); }
+      .hero-bottom { bottom: 25px; font-size: 9px; }
+      .section { padding: 76px 0; }
+      .section-head { align-items: start; flex-direction: column; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card.featured { grid-column: auto; min-height: 340px; }
+      .project-card { min-height: 250px; padding: 23px; }
+      .project-art { right: -40px; opacity: .48; transform: translateY(-42%) scale(.75); }
+      .about { grid-template-columns: 1fr; gap: 25px; padding: 58px 0; }
+    }
+    @media (max-width: 420px) {
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 11px; }
+      .brand { font-size: 15px; }
+      .brand-mark { width: 27px; height: 27px; }
+      .hero-actions { gap: 17px; }
+      .hero-bottom span:last-child { display: none; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (hover:none), (pointer:coarse) {
+      body::after { display: none; }
+      .project-card::before { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; filter: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Навигация -->
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Sher — на главную">
+        <span class="brand-mark">S</span>
+        <span>Sher<span class="muted">.</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#projects">Проекты</a>
+        <a href="#about">Обо мне</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+
+      <div class="nav-status"><span class="status-dot"></span> AVAILABLE FOR IDEAS</div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Первый экран -->
+    <section class="hero container">
+      <div class="hero-content">
+        <div class="eyebrow reveal">Independent developer · Digital creator</div>
+        <h1 class="reveal delay-1">Создаю<br><span>цифровые</span><br>миры<span>.</span></h1>
+        <p class="hero-copy reveal delay-2">
+          Проектирую и собираю цифровые продукты — от веб-инструментов и ботов
+          до игровых миров. Идеи, превращённые в работающие вещи.
+        </p>
+        <div class="hero-actions reveal delay-3">
+          <a class="button magnetic" href="#projects">Исследовать проекты <span class="arrow">↘</span></a>
+          <a class="text-link" href="#about">Больше обо мне <span class="arrow">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-bottom mono" aria-hidden="true">
+        <span>DESIGN · CODE · EXPERIMENT</span>
+        <span>SCROLL TO EXPLORE ↓</span>
+      </div>
+    </section>
+
+    <!-- Проекты: редактируйте заголовки, описания и ссылки прямо здесь. -->
+    <section class="section container" id="projects">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">01 / Selected work</div>
+          <h2>Проекты<span class="muted">.</span></h2>
+        </div>
+        <div class="section-note">Идеи становятся реальностью.</div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Главный проект GlassMine. Ссылка ./glass/ ведёт в папку glass на этом домене. -->
+        <article class="project-card featured reveal">
+          <div class="card-top">
+            <span class="tag">Live project</span>
+            <span class="project-number">01 — 03</span>
+          </div>
+          <div>
+            <h3 class="project-title">GlassMine</h3>
+            <p class="project-description">
+              Уютный Minecraft-сервер с открытым миром. Пространство для исследования,
+              строительства и собственных историй на версии 1.20.1.
+            </p>
+          </div>
+          <div class="card-bottom">
+            <span class="card-meta">MINECRAFT · 1.20.1</span>
+            <a class="card-link" href="./glass/">Открыть проект <span class="arrow">↗</span></a>
+          </div>
+          <div class="project-art" aria-hidden="true">
+            <div class="art-lines"></div><div class="orbit"></div><div class="cube"></div>
+          </div>
+        </article>
+
+        <!-- Будущий проект №2: замените название, текст и статус при необходимости. -->
+        <article class="project-card reveal delay-1">
+          <div class="card-top">
+            <span class="tag soon">In development</span>
+            <span class="project-number">02 — 03</span>
+          </div>
+          <div>
+            <h3 class="project-title">Telegram Bots</h3>
+            <p class="project-description">Полезные боты и автоматизация повседневных задач. Новые инструменты уже в работе.</p>
+          </div>
+          <div class="card-bottom">
+            <span class="card-meta">AUTOMATION · PYTHON</span>
+            <span class="card-meta">СКОРО</span>
+          </div>
+        </article>
+
+        <!-- Будущий проект №3: замените название, текст и статус при необходимости. -->
+        <article class="project-card reveal delay-2">
+          <div class="card-top">
+            <span class="tag soon">In development</span>
+            <span class="project-number">03 — 03</span>
+          </div>
+          <div>
+            <h3 class="project-title">Web & AI Tools</h3>
+            <p class="project-description">Эксперименты на стыке веб-разработки, локального ИИ и новых цифровых возможностей.</p>
+          </div>
+          <div class="card-bottom">
+            <span class="card-meta">WEB · AI · R&D</span>
+            <span class="card-meta">СКОРО</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Короткий блок о создателе -->
+    <section class="container" id="about">
+      <div class="about reveal">
+        <div class="about-label">02 / The approach</div>
+        <p class="about-copy">
+          Мне интересно создавать вещи, которые <strong>выглядят просто,
+          работают понятно и решают реальные задачи.</strong> Каждый проект —
+          возможность исследовать новую идею и довести её до результата.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Контакты: замени # на свои реальные ссылки. -->
+  <footer class="footer container" id="contact">
+    <div class="footer-inner">
+      <div class="copyright">© <span id="year">2026</span> SHER. BUILT WITH INTENTION.</div>
+      <div class="socials">
+        <a href="#" aria-label="Telegram — добавьте свою ссылку">Telegram ↗</a>
+        <a href="#" aria-label="GitHub — добавьте свою ссылку">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    "use strict";
+
+    // Текущий год в футере.
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+
+    // Плавное появление элементов при прокрутке.
+    // Если IntersectionObserver недоступен, контент остаётся видимым.
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+
+      revealItems.forEach((item) => revealObserver.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+    }
+
+    // Spotlight следует за мышью только на устройствах с точным указателем.
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    if (finePointer.matches) {
+      let pointerFrame = 0;
+      window.addEventListener("pointermove", (event) => {
+        if (pointerFrame) cancelAnimationFrame(pointerFrame);
+        pointerFrame = requestAnimationFrame(() => {
+          document.documentElement.style.setProperty("--spot-x", `${event.clientX}px`);
+          document.documentElement.style.setProperty("--spot-y", `${event.clientY}px`);
+          pointerFrame = 0;
+        });
+      }, { passive: true });
+
+      // Локальное свечение карточек проектов.
+      document.querySelectorAll(".project-card").forEach((card) => {
+        card.addEventListener("pointermove", (event) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+          card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+        }, { passive: true });
+      });
+    }
+
+    // Магнитный эффект кнопок — отключён для сенсорных устройств и reduced motion.
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (finePointer.matches && !reduceMotion) {
+      document.querySelectorAll(".magnetic").forEach((button) => {
+        button.addEventListener("pointermove", (event) => {
+          const rect = button.getBoundingClientRect();
+          const dx = event.clientX - (rect.left + rect.width / 2);
+          const dy = event.clientY - (rect.top + rect.height / 2);
+          button.style.transform = `translate(${dx * 0.10}px, ${dy * 0.14}px)`;
+        }, { passive: true });
+
+        button.addEventListener("pointerleave", () => {
+          button.style.transform = "";
+        });
+      });
+    }
+  </script>
+</body>
+</html>
